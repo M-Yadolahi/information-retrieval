@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الگوریتم پورتر (Porter Stemmer) | دفتر مطالعه</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="course.css"><script src="progress.js" defer></script><script src="porter.js" defer></script></head><body><header class="site-header"><a class="brand" href="index.html">▤ دفتر مطالعه</a><nav><a href="index.html#lessons">فصل‌ها</a> · <a href="resources.html">منابع</a> · <a href="review.html">مرور</a></nav></header><main class="reading-layout"><aside class="toc"><span class="eyebrow">در این فصل</span><a href="#slide-1">تعاریف</a><a href="#slide-2">نمونه‌های محاسبه m</a><a href="#slide-3">قواعد فاز ۱</a><a href="#slide-4">Rule 1a: حذف یا تبدیل پسوند جمع</a><a href="#slide-5">Rule 1b: پسوندهای eed، ed و ing</a><a href="#slide-6">Rule 1c: تبدیل y پایانی</a><a href="#slide-7">محاسبهٔ دقیق m و شرط‌ها</a><a href="#slide-8">فازهای ۲ تا ۵: تکمیل قواعد</a><a href="#slide-9">ردگیری مرحله‌ای و دام امتحانی</a></aside><article class="lesson"><span class="eyebrow">فصل 3 / درس‌نامهٔ بازنویسی‌شده</span><h1>الگوریتم پورتر (Porter Stemmer)</h1><p class="source-note">مبنای فصل: <a href="bin/مبانی جست و جوی اطلاعات.pdf#page=11">صفحات ۶ تا ۱۴؛ پورتر ↗</a> و متن تایپ‌شدهٔ جزوه. توضیح‌ها و مثال‌های تکمیلی به متن افزوده شده‌اند؛ این صفحه رونویسی کلمه‌به‌کلمه نیست.</p><button class="print-button" onclick="window.print()">چاپ / ذخیره PDF</button><p>الگوریتم پورت یک ریشه‌یاب قاعده‌محور برای زبان انگلیسی است. این الگوریتم پسوندها را در چند مرحله حذف یا تبدیل می‌کند. در قواعد زیر، <code>m</code> معیار (Measure) است که ساختار توالی‌های حرف صدادار و بی‌صدا را در بخشی از کلمه می‌سنجد.</p>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الگوریتم پورتر (Porter Stemmer) | دفتر مطالعه</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="course.css"><script src="progress.js" defer></script><script src="porter.js" defer></script></head><body><header class="site-header"><a class="brand" href="index.html">▤ دفتر مطالعه</a><nav><a href="index.html#lessons">فصل‌ها</a> · <a href="resources.html">منابع</a> · <a href="review.html">مرور</a></nav></header><main class="reading-layout"><aside class="toc"><span class="eyebrow">در این فصل</span><a href="#slide-1">تعاریف</a><a href="#slide-2">نمونه‌های محاسبه m</a><a href="#slide-3">قواعد فاز ۱</a><a href="#slide-4">Rule 1a: حذف یا تبدیل پسوند جمع</a><a href="#slide-5">Rule 1b: پسوندهای eed، ed و ing</a><a href="#slide-6">Rule 1c: تبدیل y پایانی</a><a href="#slide-7">محاسبهٔ دقیق m و شرط‌ها</a><a href="#slide-8">فازهای ۲ تا ۵: تکمیل قواعد</a><a href="#slide-9">ردگیری مرحله‌ای و دام امتحانی</a></aside><article class="lesson"><span class="eyebrow">فصل 3 / درس‌نامهٔ بازنویسی‌شده</span><h1>الگوریتم پورتر (Porter Stemmer)</h1><p class="source-note">مبنای فصل: <a href="bin/مبانی جست و جوی اطلاعات.pdf#page=11">صفحات ۶ تا ۱۴؛ پورتر ↗</a> و متن تایپ‌شدهٔ جزوه. توضیح‌ها و مثال‌های تکمیلی به متن افزوده شده‌اند؛ این صفحه رونویسی کلمه‌به‌کلمه نیست.</p><button class="print-button" onclick="window.print()">چاپ / ذخیره PDF</button><p>الگوریتم پورتر یک ریشه‌یاب قاعده‌محور برای زبان انگلیسی است. این الگوریتم پسوندها را در چند مرحله حذف یا تبدیل می‌کند. در قواعد زیر، <code>m</code> معیار (Measure) است که ساختار توالی‌های حرف صدادار و بی‌صدا را در بخشی از کلمه می‌سنجد.</p>
 <h3 id="slide-1">تعاریف</h3>
 <ul>
 <li><strong>حروف صدادار (Vowels - V):</strong> حروف <code>a, e, i, o, u</code>؛ حرف <code>y</code> نیز هنگامی صدادار محسوب می‌شود که پیش از آن حرف بی‌صدا باشد.</li>
@@ -39,16 +39,17 @@
 </table>
 <p>برای نمونه، در <code>trouble</code> بخش‌های صدادار و بی‌صدا در یک الگوی کامل <code>VC</code> قرار می‌گیرند، پس <code>m = 1</code> است. در <code>sky</code> الگوی کامل <code>VC</code> وجود ندارد و <code>m = 0</code> می‌شود.</p>
 <h3 id="slide-3">قواعد فاز ۱</h3>
+<p>در مثال‌های رنگی، خط‌خوردگی یعنی <strong>کل پسوندی که قاعده برمی‌دارد</strong> و زمینهٔ سبز یعنی جایگزین آن. مثلاً در قاعدهٔ جمع، <code>sses</code> یک‌جا با <code>ss</code> جایگزین می‌شود؛ این فقط مقایسهٔ حرف‌به‌حرفِ دو کلمه نیست.</p>
 <h4 id="slide-4">Rule 1a: حذف یا تبدیل پسوند جمع</h4>
 <ul>
-<li><code>sses → ss</code>، مانند <code>caresses → caress</code></li>
-<li><code>ies → i</code>، مانند <code>ponies → poni</code></li>
+<li><code>sses → ss</code>، مانند <code class="porter-example" dir="ltr">care<del>sses</del> → care<mark>ss</mark></code></li>
+<li><code>ies → i</code>، مانند <code class="porter-example" dir="ltr">pon<del>ies</del> → pon<mark>i</mark></code></li>
 <li><code>ss → ss</code>، بدون تغییر</li>
 <li><code>s → ∅</code>، یعنی حذف <code>s</code> پایانی در شرایط قاعده</li>
 </ul>
 <h4 id="slide-5">Rule 1b: پسوندهای <code>eed</code>، <code>ed</code> و <code>ing</code></h4>
 <ul>
-<li><code>eed → ee</code>، اگر <code>m &gt; 0</code>؛ برای نمونه <code>agreed → agree</code>.</li>
+<li><code>eed → ee</code>، اگر <code>m &gt; 0</code>؛ برای نمونه <code class="porter-example" dir="ltr">agr<del>eed</del> → agr<mark>ee</mark></code>.</li>
 <li><code>(*v*)ed → ∅</code>: اگر پیش از <code>ed</code> در ساقه حداقل یک حرف صدادار باشد، <code>ed</code> حذف می‌شود.</li>
 <li><code>(*v*)ing → ∅</code>: اگر پیش از <code>ing</code> در ساقه حداقل یک حرف صدادار باشد، <code>ing</code> حذف می‌شود.</li>
 </ul>
@@ -57,13 +58,13 @@
 <li>اگر ساقه به <code>at</code> ختم شود، <code>e</code> افزوده می‌شود: <code>at → ate</code>.</li>
 <li>اگر ساقه به <code>bl</code> ختم شود، <code>e</code> افزوده می‌شود: <code>bl → ble</code>.</li>
 <li>اگر ساقه به <code>iz</code> ختم شود، <code>e</code> افزوده می‌شود: <code>iz → ize</code>.</li>
-<li>اگر ساقه به حرف بی‌صدای تکراری ختم شود، یکی از دو حرف حذف می‌شود، <strong>به‌جز l و s و z</strong>؛ برای نمونه <code>hopp → hop</code> ولی <code>fall</code> بدون تغییر می‌ماند.</li>
-<li>اگر <code>m = 1</code> و ساقه به الگوی <code>CVC</code> ختم شود، به‌شرط آنکه حرف آخر <code>w</code>، <code>x</code> یا <code>y</code> نباشد، <code>e</code> افزوده می‌شود؛ نمونه‌ی رایج <code>fil → file</code> است.</li>
+<li>اگر ساقه به حرف بی‌صدای تکراری ختم شود، یکی از دو حرف حذف می‌شود، <strong>به‌جز l و s و z</strong>؛ برای نمونه <code class="porter-example" dir="ltr">hop<del>p</del> → hop</code> ولی <code>fall</code> بدون تغییر می‌ماند.</li>
+<li>اگر <code>m = 1</code> و ساقه به الگوی <code>CVC</code> ختم شود، به‌شرط آنکه حرف آخر <code>w</code>، <code>x</code> یا <code>y</code> نباشد، <code>e</code> افزوده می‌شود؛ نمونه‌ی رایج <code class="porter-example" dir="ltr">fil → fil<mark>e</mark></code> است.</li>
 </ul>
 <h4 id="slide-6">Rule 1c: تبدیل y پایانی</h4>
 <p>اگر واژه به <code>y</code> ختم شود و پیش از آن در بخش ساقه حرف صدادار وجود داشته باشد، <code>y → i</code> تبدیل می‌شود:</p>
 <ul>
-<li><code>happy → happi</code></li>
+<li><code class="porter-example" dir="ltr">happ<del>y</del> → happ<mark>i</mark></code></li>
 <li><code>cry → cry</code>: در پورتر کلاسیک ساقهٔ <code>cr</code> صدادار ندارد، پس قاعده اجرا نمی‌شود. این مورد در متن تایپ‌شدهٔ اولیه به‌اشتباه <code>cri</code> آمده بود.</li>
 </ul>
 <blockquote>
@@ -118,12 +119,39 @@ sky:        sk | y                → C V           → m=0
 </tbody>
 </table>
 <h3 id="slide-9">ردگیری مرحله‌ای و دام امتحانی</h3>
-<pre><code class="language-text">caresses → caress                  (1a)
-hopping → hopp → hop               (1b + پاک‌سازی)
-filing → fil → file                (1b + افزودن e)
-agreed → agree → agre              (1b سپس 5a)
-relational → relate → relat        (2 سپس 5a)
-cry → cry                          (1c اجرا نمی‌شود)
-</code></pre>
+<table>
+<thead>
+<tr>
+<th>ورودی و خروجی همین گام</th>
+<th>قاعدهٔ اجراشده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="porter-example" dir="ltr">care<del>sses</del> → care<mark>ss</mark></code></td>
+<td>1a: پسوند جمع عوض می‌شود.</td>
+</tr>
+<tr>
+<td><code class="porter-example" dir="ltr">hopp<del>ing</del> → hopp</code> سپس <code class="porter-example" dir="ltr">hop<del>p</del> → hop</code></td>
+<td>1b: حذف پسوند و سپس کوتاه کردن بی‌صدای تکراری.</td>
+</tr>
+<tr>
+<td><code class="porter-example" dir="ltr">fil<del>ing</del> → fil</code> سپس <code class="porter-example" dir="ltr">fil → fil<mark>e</mark></code></td>
+<td>1b: پس از حذف، شرط افزودن e برقرار است.</td>
+</tr>
+<tr>
+<td><code class="porter-example" dir="ltr">agr<del>eed</del> → agr<mark>ee</mark></code> سپس <code class="porter-example" dir="ltr">agre<del>e</del> → agre</code></td>
+<td>ابتدا تبدیل eed در 1b؛ حذف e نهایی در 5a.</td>
+</tr>
+<tr>
+<td><code class="porter-example" dir="ltr">rel<del>ational</del> → rel<mark>ate</mark></code> سپس <code class="porter-example" dir="ltr">relat<del>e</del> → relat</code></td>
+<td>تبدیل ational در فاز ۲؛ حذف e در 5a.</td>
+</tr>
+<tr>
+<td><code>cry → cry</code></td>
+<td>شرط 1c برقرار نیست؛ چیزی حذف یا جایگزین نمی‌شود.</td>
+</tr>
+</tbody>
+</table>
 <p>در <code>agreed</code> قاعدهٔ eed انتخاب می‌شود؛ اگر شرط آن برقرار نبود نباید همان واژه را با قاعدهٔ کوتاه‌تر ed حذف کنیم. قواعد 1a، 1b، 1c به‌ترتیب اجرا می‌شوند و سپس فازهای بعدی می‌آیند.</p>
-<section id="porter-demo" class="porter-demo"><h2>پورتر را مرحله‌به‌مرحله اجرا کن</h2><p>ردگیری آموزشیِ پنج واژه در پورتر کلاسیک (۱۹۸۰)، نه Porter2. هر کلیک یک مرحله یا زیرمرحله را نشان می‌دهد؛ این بخش ورودی آزاد و موتور عمومی ریشه‌یابی نیست.</p><div class="porter-controls" hidden><label for="porter-word-select">واژهٔ نمونه</label> <select id="porter-word-select" dir="ltr"><option>caresses</option><option>hopping</option><option>filing</option><option>relational</option><option>cry</option></select><div class="porter-display" aria-live="polite" aria-atomic="true"><strong class="porter-stage"></strong><div class="porter-word" dir="ltr"></div><p class="porter-explanation"></p><small class="porter-counter"></small></div><progress max="7" value="0" aria-label="پیشرفت مراحل پورتر"></progress><div class="porter-buttons"><button type="button" data-porter="prev">مرحلهٔ قبل</button><button type="button" data-porter="next">مرحلهٔ بعد</button><button type="button" data-porter="reset">شروع دوباره</button></div><p>مسیر تغییر واژه (صورت‌های بدون تغییر تکرار نمی‌شوند):</p><p class="porter-trail" dir="ltr"></p><small>بخش خط‌خورده حذف می‌شود؛ بخش رنگی اضافه می‌شود. خروجی هر مرحله لزوماً خروجی نهایی نیست.</small></div><noscript>برای نمایش تعاملی، جاوااسکریپت را فعال کنید. مثال‌های متنی فصل بدون آن قابل مطالعه‌اند.</noscript></section><section class="self-test"><h2>خودت را بسنج · ۴ پرسش کوتاه</h2><p>بدون عجله جواب بده؛ هر پاسخ را جدا باز کن و با جواب خودت مقایسه کن.</p><div class="practice-grid"><div class="practice-card"><span class="eyebrow">1 / پرسش اصلی</span><p>چرا cry در پورتر کلاسیک تغییر نمی‌کند؟</p><details><summary>پاسخ را ببین</summary><p>ساقهٔ cr هیچ صداداری ندارد؛ شرط قاعدهٔ 1c برقرار نیست.</p></details></div><div class="practice-card"><span class="eyebrow">2 / گرم‌کردن</span><p>در گام 1a پورتر کلاسیک، caresses پس از تبدیل sses به ss چه می‌شود؟</p><details><summary>پاسخ را ببین</summary><p>caress؛ فقط پسوند sses به ss تبدیل می‌شود.</p></details></div><div class="practice-card"><span class="eyebrow">3 / یک مرحلهٔ کوتاه</span><p>پس از حذف ing از hopping، صورت میانی hopp است. پاک‌سازی بعدی چه می‌کند؟</p><details><summary>پاسخ را ببین</summary><p>یکی از دو p را حذف می‌کند و hop می‌سازد؛ p صامت تکراری است و جزو استثناهای l، s و z نیست.</p></details></div><div class="practice-card"><span class="eyebrow">4 / حالا تو بگو</span><p>وقتی شرط یک قاعده برقرار نیست، باید پسوند را به‌هرحال حذف کنیم؟</p><details><summary>پاسخ را ببین</summary><p>خیر؛ واژه در آن قاعده بدون تغییر می‌ماند. پورتر فقط حذف ظاهری پسوند نیست؛ شرط‌ها هم باید بررسی شوند.</p></details></div></div></section><label class="complete"><input type="checkbox" data-done="3"> این فصل را مطالعه کردم</label><div class="study-progress"><label for="lesson-study-meter">پیشرفت کل مطالعه: <span data-progress-label role="status" aria-live="polite">۰ از ۷ فصل</span></label><progress id="lesson-study-meter" data-study-meter max="7" value="0"></progress><small data-progress-note></small></div><nav class="chapter-nav"><a href="chapter-2.html">→ فصل قبل</a><a href="chapter-4.html">فصل بعد ←</a></nav></article></main><footer class="site-footer">بازیابی اطلاعات · بازنویسی آموزشی منابع ارسالی؛ مثال‌های افزوده برای یادگیری هستند.</footer></body></html>
+<section id="porter-demo" class="porter-demo"><h2>پورتر را مرحله‌به‌مرحله اجرا کن</h2><p>ردگیری آموزشیِ پنج واژه در پورتر کلاسیک (۱۹۸۰)، نه Porter2. هر کلیک یک مرحله یا زیرمرحله را نشان می‌دهد؛ این بخش ورودی آزاد و موتور عمومی ریشه‌یابی نیست.</p><div class="porter-controls" hidden><label for="porter-word-select">واژهٔ نمونه</label> <select id="porter-word-select" dir="ltr"><option>caresses</option><option>hopping</option><option>filing</option><option>relational</option><option>cry</option></select><div class="porter-display" aria-live="polite" aria-atomic="true"><strong class="porter-stage"></strong><div class="porter-word" dir="ltr"></div><p class="porter-explanation"></p><small class="porter-counter"></small></div><progress max="7" value="0" aria-label="پیشرفت مراحل پورتر"></progress><div class="porter-buttons"><button type="button" data-porter="prev">مرحلهٔ قبل</button><button type="button" data-porter="next">مرحلهٔ بعد</button><button type="button" data-porter="reset">شروع دوباره</button></div><p>مسیر تغییر واژه (صورت‌های بدون تغییر تکرار نمی‌شوند):</p><p class="porter-trail" dir="ltr"></p><small>بخش خط‌خورده کل پسوندِ مورد عمل است؛ بخش سبز جایگزین آن است، حتی اگر چند حرف مشترک داشته باشند. در حذف خالص، جایگزینی نشان داده نمی‌شود. خروجی هر مرحله لزوماً خروجی نهایی نیست.</small></div><noscript>برای نمایش تعاملی، جاوااسکریپت را فعال کنید. مثال‌های متنی فصل بدون آن قابل مطالعه‌اند.</noscript></section><section class="self-test"><h2>خودت را بسنج · ۴ پرسش کوتاه</h2><p>بدون عجله جواب بده؛ هر پاسخ را جدا باز کن و با جواب خودت مقایسه کن.</p><div class="practice-grid"><div class="practice-card"><span class="eyebrow">1 / پرسش اصلی</span><p>چرا cry در پورتر کلاسیک تغییر نمی‌کند؟</p><details><summary>پاسخ را ببین</summary><p>ساقهٔ cr هیچ صداداری ندارد؛ شرط قاعدهٔ 1c برقرار نیست.</p></details></div><div class="practice-card"><span class="eyebrow">2 / گرم‌کردن</span><p>در گام 1a پورتر کلاسیک، caresses پس از تبدیل sses به ss چه می‌شود؟</p><details><summary>پاسخ را ببین</summary><p>caress؛ فقط پسوند sses به ss تبدیل می‌شود.</p></details></div><div class="practice-card"><span class="eyebrow">3 / یک مرحلهٔ کوتاه</span><p>پس از حذف ing از hopping، صورت میانی hopp است. پاک‌سازی بعدی چه می‌کند؟</p><details><summary>پاسخ را ببین</summary><p>یکی از دو p را حذف می‌کند و hop می‌سازد؛ p صامت تکراری است و جزو استثناهای l، s و z نیست.</p></details></div><div class="practice-card"><span class="eyebrow">4 / حالا تو بگو</span><p>وقتی شرط یک قاعده برقرار نیست، باید پسوند را به‌هرحال حذف کنیم؟</p><details><summary>پاسخ را ببین</summary><p>خیر؛ واژه در آن قاعده بدون تغییر می‌ماند. پورتر فقط حذف ظاهری پسوند نیست؛ شرط‌ها هم باید بررسی شوند.</p></details></div></div></section><label class="complete"><input type="checkbox" data-done="3"> این فصل را مطالعه کردم</label><div class="study-progress"><label for="lesson-study-meter">پیشرفت کل مطالعه: <span data-progress-label role="status" aria-live="polite">۰ از ۷ فصل</span></label><progress id="lesson-study-meter" data-study-meter max="7" value="0"></progress><small data-progress-note></small></div><nav class="chapter-nav"><a href="chapter-2.html">→ فصل قبل</a><a href="chapter-4.html">فصل بعد ←</a></nav></article></main><footer class="site-footer">بازیابی اطلاعات · بازنویسی آموزشی منابع ارسالی؛ مثال‌های افزوده برای یادگیری هستند.</footer></body></html>

@@ -103,14 +103,14 @@ sky:        sk | y                → C V           → m=0
 | ۵b | تبدیل ll نهایی به l اگر m>1 باشد |
 
 ### ردگیری مرحله‌ای و دام امتحانی
-```text
-caresses → caress                  (1a)
-hopping → hopp → hop               (1b + پاک‌سازی)
-filing → fil → file                (1b + افزودن e)
-agreed → agree → agre              (1b سپس 5a)
-relational → relate → relat        (2 سپس 5a)
-cry → cry                          (1c اجرا نمی‌شود)
-```
+| ورودی و خروجی همین گام | قاعدهٔ اجراشده |
+|---|---|
+| `caresses → caress` | 1a: پسوند جمع عوض می‌شود. |
+| `hopping → hopp` سپس `hopp → hop` | 1b: حذف پسوند و سپس کوتاه کردن بی‌صدای تکراری. |
+| `filing → fil` سپس `fil → file` | 1b: پس از حذف، شرط افزودن e برقرار است. |
+| `agreed → agree` سپس `agree → agre` | ابتدا تبدیل eed در 1b؛ حذف e نهایی در 5a. |
+| `relational → relate` سپس `relate → relat` | تبدیل ational در فاز ۲؛ حذف e در 5a. |
+| `cry → cry` | شرط 1c برقرار نیست؛ چیزی حذف یا جایگزین نمی‌شود. |
 در `agreed` قاعدهٔ eed انتخاب می‌شود؛ اگر شرط آن برقرار نبود نباید همان واژه را با قاعدهٔ کوتاه‌تر ed حذف کنیم. قواعد 1a، 1b، 1c به‌ترتیب اجرا می‌شوند و سپس فازهای بعدی می‌آیند.
 ''',
 4: '''
@@ -197,7 +197,24 @@ def practice_block(n):
  items=[('پرسش اصلی', *questions[n])]+practice[str(n)]
  cards=''.join(f'<div class="practice-card"><span class="eyebrow">{i} / {label}</span><p>{html.escape(q)}</p><details><summary>پاسخ را ببین</summary><p>{html.escape(a)}</p></details></div>' for i,(label,q,a) in enumerate(items,1))
  return f'<section class="self-test"><h2>خودت را بسنج · ۴ پرسش کوتاه</h2><p>بدون عجله جواب بده؛ هر پاسخ را جدا باز کن و با جواب خودت مقایسه کن.</p><div class="practice-grid">{cards}</div></section>'
-porter_demo='''<section id="porter-demo" class="porter-demo"><h2>پورتر را مرحله‌به‌مرحله اجرا کن</h2><p>ردگیری آموزشیِ پنج واژه در پورتر کلاسیک (۱۹۸۰)، نه Porter2. هر کلیک یک مرحله یا زیرمرحله را نشان می‌دهد؛ این بخش ورودی آزاد و موتور عمومی ریشه‌یابی نیست.</p><div class="porter-controls" hidden><label for="porter-word-select">واژهٔ نمونه</label> <select id="porter-word-select" dir="ltr"><option>caresses</option><option>hopping</option><option>filing</option><option>relational</option><option>cry</option></select><div class="porter-display" aria-live="polite" aria-atomic="true"><strong class="porter-stage"></strong><div class="porter-word" dir="ltr"></div><p class="porter-explanation"></p><small class="porter-counter"></small></div><progress max="7" value="0" aria-label="پیشرفت مراحل پورتر"></progress><div class="porter-buttons"><button type="button" data-porter="prev">مرحلهٔ قبل</button><button type="button" data-porter="next">مرحلهٔ بعد</button><button type="button" data-porter="reset">شروع دوباره</button></div><p>مسیر تغییر واژه (صورت‌های بدون تغییر تکرار نمی‌شوند):</p><p class="porter-trail" dir="ltr"></p><small>بخش خط‌خورده حذف می‌شود؛ بخش رنگی اضافه می‌شود. خروجی هر مرحله لزوماً خروجی نهایی نیست.</small></div><noscript>برای نمایش تعاملی، جاوااسکریپت را فعال کنید. مثال‌های متنی فصل بدون آن قابل مطالعه‌اند.</noscript></section>'''
+porter_demo='''<section id="porter-demo" class="porter-demo"><h2>پورتر را مرحله‌به‌مرحله اجرا کن</h2><p>ردگیری آموزشیِ پنج واژه در پورتر کلاسیک (۱۹۸۰)، نه Porter2. هر کلیک یک مرحله یا زیرمرحله را نشان می‌دهد؛ این بخش ورودی آزاد و موتور عمومی ریشه‌یابی نیست.</p><div class="porter-controls" hidden><label for="porter-word-select">واژهٔ نمونه</label> <select id="porter-word-select" dir="ltr"><option>caresses</option><option>hopping</option><option>filing</option><option>relational</option><option>cry</option></select><div class="porter-display" aria-live="polite" aria-atomic="true"><strong class="porter-stage"></strong><div class="porter-word" dir="ltr"></div><p class="porter-explanation"></p><small class="porter-counter"></small></div><progress max="7" value="0" aria-label="پیشرفت مراحل پورتر"></progress><div class="porter-buttons"><button type="button" data-porter="prev">مرحلهٔ قبل</button><button type="button" data-porter="next">مرحلهٔ بعد</button><button type="button" data-porter="reset">شروع دوباره</button></div><p>مسیر تغییر واژه (صورت‌های بدون تغییر تکرار نمی‌شوند):</p><p class="porter-trail" dir="ltr"></p><small>بخش خط‌خورده کل پسوندِ مورد عمل است؛ بخش سبز جایگزین آن است، حتی اگر چند حرف مشترک داشته باشند. در حذف خالص، جایگزینی نشان داده نمی‌شود. خروجی هر مرحله لزوماً خروجی نهایی نیست.</small></div><noscript>برای نمایش تعاملی، جاوااسکریپت را فعال کنید. مثال‌های متنی فصل بدون آن قابل مطالعه‌اند.</noscript></section>'''
+def highlight_porter(soup):
+ # Explicit boundaries of the applied rules; never infer them from spelling overlap.
+ rules={'caresses':('sses','ss'),'ponies':('ies','i'),'agreed':('eed','ee'),
+        'hopping':('ing',''),'hopp':('p',''),'filing':('ing',''),'fil':('','e'),
+        'happy':('y','i'),'agree':('e',''),'relational':('ational','ate'),'relate':('e','')}
+ for code in soup.select('code'):
+  src,sep,dst=code.get_text().partition(' → ')
+  if not sep or src not in rules: continue
+  suffix,replacement=rules[src]; stem=src[:-len(suffix)] if suffix else src
+  assert src.endswith(suffix) and dst==stem+replacement
+  code.clear(); code['class']='porter-example'; code['dir']='ltr'; code.append(stem)
+  if suffix:
+   removed=soup.new_tag('del'); removed.string=suffix; code.append(removed)
+  code.append(' → '+stem)
+  if replacement:
+   added=soup.new_tag('mark'); added.string=replacement; code.append(added)
+
 refs={1:('01intro.pdf',4,'اسلایدهای ۴ تا ۴۰؛ تعریف، بولی و ایندکس'),2:('مبانی جست و جوی اطلاعات.pdf',12,'صفحات ۱۲، ۱۵ و ۱۶؛ پردازش متن'),3:('مبانی جست و جوی اطلاعات.pdf',11,'صفحات ۶ تا ۱۴؛ پورتر'),4:('1000025343.jpg',None,'عکس جزوه؛ پرش و فهرست‌ها'),5:('1000025344.jpg',None,'عکس جزوه؛ biword و موقعیت'),6:('1000025346.jpg',None,'عکس جزوه؛ دیکشنری و بسامد'),7:('1000025347.jpg',None,'عکس جزوه؛ wildcard و k-gram')}
 def shell(title,body,script=''):
  return f'''<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | دفتر مطالعه</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="course.css">{script}</head><body><header class="site-header"><a class="brand" href="index.html">▤ دفتر مطالعه</a><nav><a href="index.html#lessons">فصل‌ها</a> · <a href="resources.html">منابع</a> · <a href="review.html">مرور</a></nav></header>{body}<footer class="site-footer">بازیابی اطلاعات · بازنویسی آموزشی منابع ارسالی؛ مثال‌های افزوده برای یادگیری هستند.</footer></body></html>'''
@@ -213,6 +230,7 @@ for n,part in enumerate(re.split(r'^## ',source,flags=re.M)[1:],1):
  body=re.sub(r'\$\$(.*?)\$\$',lambda m:'\n```text\n'+m[1].replace(r'df(t) = |\{d : t \text{ در سند } d \text{ حضور دارد}\}|','df(t) = number of documents containing t').replace(r'\text{فاصلهٔ پرش}', 'skip span').replace(r'\approx','≈').replace(r'\sqrt{P}','√P').replace(r'\le','≤').replace(r'\{','{').replace(r'\}','}').replace(r'\text{ در سند }',' in ').replace(r'\text{ حضور دارد}',' occurs')+'\n```\n',body,flags=re.S)
  rendered=md(body)
  soup=BeautifulSoup(rendered,'html.parser'); topics=[]
+ if n==3: highlight_porter(soup)
  for i,h in enumerate(soup.find_all(['h3','h4']),1):
   h['id']=f'slide-{i}'; texts=[]
   for sib in h.next_siblings:
@@ -237,7 +255,8 @@ chapters.append(build_ch8.build(root,md,shell))
 # Keep all original sources accessible, without altering them.
 labels=['مقایسهٔ IR و DB و ایندکس معکوس','Stemming و Lemmatization','ساختار واژه و قواعد پورتر','Skip Pointers و اشتراک','Biword و پرس‌وجوی عبارتی','ایندکس موقعیتی و عبارت تکراری','دیکشنری، TF و DF','درخت‌ها، Wildcard و k-gram']
 gallery=''.join(f'<figure><a href="bin/{p.name}"><img src="bin/{p.name}" loading="lazy" alt="{label}"></a><figcaption>{label}<br><a href="bin/{p.name}">نمایش تصویر اصلی ↗</a></figcaption></figure>' for p,label in zip(sorted((root/'bin').glob('*.jpg')),labels))
-resources='''<main><section class="page-intro"><span class="eyebrow">کتابخانهٔ منابع</span><h1>جزوه‌ها، عکس‌ها و نسخهٔ اصلی</h1><p>فایل‌های ارسالی بدون تغییر نگه داشته شده‌اند. بعضی عکس‌ها چرخیده یا کم‌خوانا هستند؛ برای جزئیات تصویر اصلی را باز کنید. مطالب ناخوانا به‌عنوان نقل‌قول قطعی بازسازی نشده‌اند.</p></section><div class="resource-links"><a href="chapter-8.html#foundations">فصل هشتم · متن و شکل‌های ۱۱۵ اسلاید منبع ↗</a><a href="bin/handwritten-ir.pdf">جزوهٔ بازیابی اطلاعات · فایل کامل دست‌نویس ↗</a><a href="bin/01intro.pdf">PDF مقدمه و بازیابی بولی · ۴۰ صفحه ↗</a><a href="bin/مبانی جست و جوی اطلاعات.pdf">PDF فارسی و تصاویر کلاس · ۱۶ صفحه ↗</a><a href="bin/information_retrieval_notes.md">متن تایپ‌شدهٔ اولیه (بدون اصلاح) ↗</a><a href="html/artifact%20(1).html">اسلایدهای قبلی فصل اول (آرشیو) ↗</a><a href="html/artifact%20(2).html">اسلایدهای قبلی فصل دوم (آرشیو) ↗</a></div><p class="source-note">آرشیو نسخهٔ قدیمی است و ممکن است ساده‌سازی یا خطاهای قبلی را داشته باشد. برای مطالعه، درس‌نامه‌های بازنویسی‌شده پیشنهاد می‌شوند.</p><h2>گالری جزوهٔ دست‌نویس</h2><div class="gallery">'''+gallery+'</div></main>'
+gallery += build_ch8.notes_gallery()
+resources='''<main><section class="page-intro"><span class="eyebrow">کتابخانهٔ منابع</span><h1>جزوه‌ها، عکس‌ها و نسخهٔ اصلی</h1><p>فایل‌های ارسالی بدون تغییر نگه داشته شده‌اند. بعضی عکس‌ها چرخیده یا کم‌خوانا هستند؛ برای جزئیات تصویر اصلی را باز کنید. مطالب ناخوانا به‌عنوان نقل‌قول قطعی بازسازی نشده‌اند.</p></section><div class="resource-links"><a href="#ch8-guides">فصل هشتم · راهنماهای فارسی و منابع اسلایدها ↙</a><a href="bin/handwritten-ir.pdf">جزوهٔ بازیابی اطلاعات · فایل کامل دست‌نویس ↗</a><a href="bin/01intro.pdf">PDF مقدمه و بازیابی بولی · ۴۰ صفحه ↗</a><a href="bin/مبانی جست و جوی اطلاعات.pdf">PDF فارسی و تصاویر کلاس · ۱۶ صفحه ↗</a><a href="bin/information_retrieval_notes.md">متن تایپ‌شدهٔ اولیه (بدون اصلاح) ↗</a><a href="html/artifact%20(1).html">اسلایدهای قبلی فصل اول (آرشیو) ↗</a><a href="html/artifact%20(2).html">اسلایدهای قبلی فصل دوم (آرشیو) ↗</a></div><p class="source-note">آرشیو نسخهٔ قدیمی است و ممکن است ساده‌سازی یا خطاهای قبلی را داشته باشد. برای مطالعه، درس‌نامه‌های بازنویسی‌شده پیشنهاد می‌شوند.</p><h2>گالری جزوهٔ دست‌نویس</h2><div class="gallery">'''+gallery+'</div>'+build_ch8.guide_resources()+'</main>'
 (root/'resources.html').write_text(shell('منابع درس',resources,'<script src="progress.js" defer></script>'))
 review='''<main class="lesson review"><span class="eyebrow">قبل از امتحان</span><h1>مرور سریع و پرسش‌های کلیدی</h1><p>پاسخ را ابتدا خودت بنویس، سپس بخش پاسخ تشریحی را باز کن.</p><div class="formula"><p>AND = اشتراک · OR = اجتماع · AND NOT = تفاضل</p><p dir="ltr">Merge: O(x+y) · Skip span ≈ √P<br>Phrase: pos(B) = pos(A)+1<br>DF(t) ≤ N · CF(t) = Σ TF(t,d)</p></div>'''
 for n in questions:

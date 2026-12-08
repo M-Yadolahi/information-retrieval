@@ -29,12 +29,18 @@
       'پسوند al حذف می‌شود؛ ساقهٔ gener دارای m=2 است و شرط m>1 برقرار است.',
       'نه e پایانی داریم و نه ll؛ خروجی نهایی gener است.']
   ];
+  // The matched rule, not a longest-common-prefix diff: izer → ize
+  // rewrites the whole suffix even though the two spellings overlap.
+  const step2 = {digitizer:['izer','ize'], interpretation:['ation','ate'],
+    lemmatization:['ization','ize'], translators:['ator','ate'], generalizations:['ization','ize']};
+  const step4 = {digitizer:'ize', interpretation:'ate', lemmatization:'ize', generalizations:'al'};
   const traces = Object.fromEntries(examples.map(([input, a, b, c, d, e, bNote, cNote, dNote, eNote]) => [input, [
     ['شروع', input, 'واژهٔ ورودی؛ خروجی‌های میانی لزوماً ریشهٔ نهایی یا واژهٔ فرهنگ لغت نیستند.'],
-    ['1a', a, input === a ? 'هیچ‌یک از قواعد مرحلهٔ 1a منطبق نیست؛ واژه بدون تغییر می‌ماند.' : 'حرف s پایانی طبق قاعدهٔ مرحلهٔ 1a حذف می‌شود.'],
+    ['1a', a, input === a ? 'هیچ‌یک از قواعد مرحلهٔ 1a منطبق نیست؛ واژه بدون تغییر می‌ماند.' : 'حرف s پایانی طبق قاعدهٔ مرحلهٔ 1a حذف می‌شود.', input === a ? null : ['s','']],
     ['1b', a, 'پسوندهای eed، ed یا ing وجود ندارند؛ حذف و پاک‌سازی این مرحله اجرا نمی‌شود.'],
     ['1c', a, 'واژه به y ختم نمی‌شود؛ تغییری نداریم.'],
-    ['2', b, bNote], ['3', c, cNote], ['4', d, dNote], ['5', e, eNote]
+    ['2', b, bNote, step2[input]], ['3', c, cNote, b !== c && ['alize','al']],
+    ['4', d, dNote, c !== d && [step4[input],'']], ['5', e, eNote, d !== e && ['e','']]
   ]]));
   const select = root.querySelector('select');
   // Build choices here so updating this file alone also updates existing HTML.
@@ -53,22 +59,19 @@
   let index = 0;
   function render() {
     const steps = traces[select.value];
-    const [label, current, text] = steps[index];
+    const [label, current, text, rule] = steps[index];
     const before = index ? steps[index - 1][1] : current;
-    let shared = 0;
-    while (shared < Math.min(before.length, current.length) && before[shared] === current[shared]) shared++;
     word.replaceChildren();
-    const span = document.createElement('span');
-    span.textContent = before;
-    if (before !== current) {
-      span.textContent = before.slice(0, shared);
-      const removed = document.createElement('del'); removed.textContent = before.slice(shared); span.append(removed);
-    }
-    word.append(span);
-    if (before !== current) {
-      word.append(document.createTextNode(' → '));
-      const result = document.createElement('span'); result.textContent = current.slice(0, shared);
-      const added = document.createElement('mark'); added.textContent = current.slice(shared); result.append(added); word.append(result);
+    if (rule) {
+      const [suffix, replacement] = rule;
+      const stem = before.slice(0, -suffix.length);
+      const removed = document.createElement('del'); removed.textContent = suffix;
+      word.append(stem, removed, ' → ', stem);
+      if (replacement) {
+        const added = document.createElement('mark'); added.textContent = replacement; word.append(added);
+      }
+    } else {
+      word.textContent = current;
     }
     stage.textContent = label === 'شروع' ? label : `مرحلهٔ ${label}`;
     explanation.textContent = text;
